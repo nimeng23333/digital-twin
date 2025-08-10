@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vite App</title>
+  <link rel="stylesheet" href="./src/style.css" />
+</head>
+
+<body>
+  <div id="loading-ui">
+    <div id="loading-container">
+      <div id="loading-progress-wrapper">
+        <div id="loading-progress-bar"></div>
+      </div>
+      <div id="percent-label">0%</div>
+    </div>
+  </div>
+
+  <div id="ui-overlay">
+    <div id="top-button-container">
+      <div class="button-group left-group">
+        <button id="overview" class="ui-button">项目总览</button>
+        <div class="drop-down-menu">
+          <button id="walk" class="ui-button">数字漫游</button>
+          <div class="dropdown" style="left:10%">
+            <button class="drop-down-button" id="startWalking">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                stroke="currentColor" class="size-6">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.347a1.125 1.125 0 0 1 0 1.972l-11.54 6.347a1.125 1.125 0 0 1-1.667-.986V5.653Z" />
+              </svg>
+              开始漫游</button>
+            <button class="drop-down-button" id="pauseWalking">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                stroke="currentColor" class="size-6">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 5.25v13.5m-7.5-13.5v13.5" />
+              </svg>
+              暂停漫游</button>
+            <button class="drop-down-button" id="continueWalking">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                stroke="currentColor" class="size-6">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M21 7.5V18M15 7.5V18M3 16.811V8.69c0-.864.933-1.406 1.683-.977l7.108 4.061a1.125 1.125 0 0 1 0 1.954l-7.108 4.061A1.125 1.125 0 0 1 3 16.811Z" />
+              </svg>
+              继续漫游</button>
+            <button class="drop-down-button" id="exitWalking">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                stroke="currentColor" class="size-6">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M5.25 7.5A2.25 2.25 0 0 1 7.5 5.25h9a2.25 2.25 0 0 1 2.25 2.25v9a2.25 2.25 0 0 1-2.25 2.25h-9a2.25 2.25 0 0 1-2.25-2.25v-9Z" />
+              </svg>
+              结束漫游</button>
+          </div>
+        </div>
+      </div>
+      <div class="button-group right-group">
+        <div class="drop-down-menu">
+          <button id="design" class="ui-button">设计鉴赏</button>
+          <div class="dropdown">
+            <button class="drop-down-button" id="gallery">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                stroke="currentColor" class="size-6">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="m2.25 15.75 5.159-5.159a2.25 2.25 0 0 1 3.182 0l5.159 5.159m-1.5-1.5 1.409-1.409a2.25 2.25 0 0 1 3.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 0 0 1.5-1.5V6a1.5 1.5 0 0 0-1.5-1.5H3.75A1.5 1.5 0 0 0 2.25 6v12a1.5 1.5 0 0 0 1.5 1.5Zm10.5-11.25h.008v.008h-.008V8.25Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z" />
+              </svg>
+              画廊图库</button>
+            <button class="drop-down-button" id="postionAnalysis">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                stroke="currentColor" class="size-6">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
+              </svg>
+              地理区位</button>
+            <button class="drop-down-button" id="functionAndCirculation">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                stroke="currentColor" class="size-6">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M6.429 9.75 2.25 12l4.179 2.25m0-4.5 5.571 3 5.571-3m-11.142 0L2.25 7.5 12 2.25l9.75 5.25-4.179 2.25m0 0L21.75 12l-4.179 2.25m0 0 4.179 2.25L12 21.75 2.25 16.5l4.179-2.25m11.142 0-5.571 3-5.571-3" />
+              </svg>
+              功能流线</button>
+          </div>
+        </div>
+        <button class="ui-button" id="managementData">运营数据</button>
+      </div>
+    </div>
+    <div id="bottom-button-container">
+      <div class="bottom-group">
+        <button class="floorBtn">-1F</button>
+        <button class="floorBtn">1F</button>
+        <button class="floorBtn">2F</button>
+        <button class="floorBtn">3F</button>
+        <button class="floorBtn">3.5F</button>
+        <button class="floorBtn">4F</button>
+      </div>
+    </div>
+
+    <div id="music-controller">
+      <div id="mute" style="display: none;">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+          stroke="currentColor">
+          <circle r="11" cx="12" cy="12" fill="none" />
+        </svg>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+          stroke="currentColor">
+          <line x1="4" y1="4" x2="20" y2="20" />
+        </svg>
+      </div>
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
+        style="scale: 80%;">
+        <path stroke-linecap="round" stroke-linejoin="round"
+          d="m9 9 10.5-3m0 6.553v3.75a2.25 2.25 0 0 1-1.632 2.163l-1.32.377a1.803 1.803 0 1 1-.99-3.467l2.31-.66a2.25 2.25 0 0 0 1.632-2.163Zm0 0V2.25L9 5.25v10.303m0 0v3.75a2.25 2.25 0 0 1-1.632 2.163l-1.32.377a1.803 1.803 0 0 1-.99-3.467l2.31-.66A2.25 2.25 0 0 0 9 15.553Z" />
+      </svg>
+    </div>
+
+    <div id="ui-bg"></div>
+    <div id="ui-inner-bg">
+      <div id="panel-container">
+        <div class="panel-bg">
+          <div>
+            <h1>蜀山绿谷</h1>
+            <div>项目以“蜀山绿谷”为理念，
+              通过引入“一山两谷”的形态和空间格局，
+              打造天府新区文化标志性建筑。
+            </div>
+            <ol>
+              <li><strong>体现蜀山蜀水</strong> ——打造独具地域文化的城市地标</li>
+              <li><strong>打造生态绿谷</strong> ——引入城市展厅共享的生态绿轴</li>
+              <li><strong>打造名人星谷</strong> ——组织观展体验动线的景观中庭</li>
+              <li><strong>回应公园城市</strong> ——引入公园生态景观的绿色建筑</li>
+              <li><strong>展现丰富业态</strong> ——聚揽城市人气活力的业态布局</li>
+              <li><strong>采用地域材料</strong> ——重塑地域原生材料的抽象表达</li>
+            </ol>
+          </div>
+          <div>
+            <h3 style="margin-top: 30px;">区域位置及周边业态</h3>
+
+            四川名人馆是中华优秀文化传承重点项目，用地位于天府新区直管区、天府中央商务区西区内，东侧隔雅州路与天府公园相望。
+            用地北侧为城市展厅，西侧为办公总部，南侧规划为文化项目。
+          </div>
+          <div>
+            <h3 style="margin-top: 30px;">功能分区及入口动线</h3>
+            功能布置上，名人馆位于用地东侧，结合雅州路形成良好的城市展示面。其参观主入口设置于东侧二层，与文化设施形成互动。天府文化体验中心设置于西侧，通过五座连桥将四方人流引入，聚揽商业活力。<br>
+            文化体验中心的各功能入口在场地内以立体方式设置，既方便在展示馆闭馆时独立使用，又与人流紧密联系，促进消费。<br>
+            化整为零的布局设计合理组织功能分区、动静分区、管理分区，既保证各部分功能使用独立，又能互相联系，使项目形成一个整体。
+
+          </div>
+        </div>
+      </div>
+
+      <div class="manage-panel left">
+
+        <div class="card">
+          <div class="title">
+            <h3 class="section-title">园区温湿度指标</h3>
+            <p>Temperature and Humidity</p>
+          </div>
+          <div class="content">
+            <div id="temperature" class="temperature-container">
+              <p>温度<span id="temp"></span><span>℃</span></p>
+              <p>湿度<span id="humidity"></span><span>%</span></p>
+            </div>
+            <div id="humidity" class="temperature-container">
+              <p>体感温度<span id="feelTemp"></span><span>℃</span></p>
+              <p>大气压强<span id="pressure"></span><span>百帕</span></p>
+            </div>
+          </div>
+        </div>
+    
+        <div class="card">
+          <div class="title">
+            <h3>展厅运营情况</h3>
+            <p>Gallery Status</p>
+          </div>
+          <div class="content">
+            <div id="gallery-status">
+              <div>B1F</div>
+              <div class="gallery-card">
+                <p>学术报告厅</p>
+                <p class="status">状态: <span class="idle">空闲</span></p>
+              </div>
+    
+              <div class="gallery-card">
+                <p>艺术互动展</p>
+                <p class="status">状态: <span class="occupied">展出</span></p>
+              </div>
+    
+              <div class="gallery-card">
+                <p>沉浸体验展</p>
+                <p class="status">状态: <span class="occupied">展出</span></p>
+              </div>
+    
+              <div>1F</div>
+              <div class="gallery-card">
+                <p>临展厅</p>
+                <p class="status">状态: <span class="idle">空闲</span></p>
+              </div>
+              <div class="gallery-card">
+              </div>
+              <div class="gallery-card">
+              </div>
+    
+              <div>2F</div>
+              <div class="gallery-card">
+                <p>北展厅</p>
+                <p class="status">状态: <span class="occupied">展出</span></p>
+              </div>
+              <div class="gallery-card">
+                <p>南展厅</p>
+                <p class="status">状态: <span class="occupied">展出</span></p>
+              </div>
+              <div class="gallery-card">
+              </div>
+    
+              <div>3F</div>
+              <div class="gallery-card">
+    
+                <p>北展厅</p>
+                <p class="status">状态: <span class="occupied">展出</span></p>
+    
+              </div>
+              <div class="gallery-card">
+                <p>南展厅</p>
+                <p class="status">状态: <span class="occupied">展出</span></p>
+              </div>
+    
+              <div class="gallery-card">
+              </div>
+    
+              <div>4F</div>
+              <div class="gallery-card">
+                <p>北展厅</p>
+                <p class="status">状态: <span class="occupied">展出</span></p>
+              </div>
+              <div class="gallery-card">
+                <p>南展厅</p>
+                <p class="status">状态: <span class="occupied">展出</span></p>
+              </div>
+              <div class="gallery-card">
+              </div>
+    
+            </div>
+          </div>
+        </div>
+    
+        <div class="card">
+          <div class="title" style="margin-bottom: 0;">
+            <h3>能源监控</h3>
+            <p>Energy Status</p>
+          </div>
+          <div class="content">
+            <div id="energy-chart"></div>
+          </div>
+        </div>
+    
+      </div>
+      <div class="manage-panel right">
+        <div class="card">
+          <div class="title">
+            <h3>今日客流量</h3>
+            <p>Visitor volume</p>
+          </div>
+          <div class="content">
+            <div id="visitor-volume-chart">
+            </div>
+            <div class="scoreboard">
+              <div class="section">
+                <div class="label">总入园人数</div>
+                <div class="digits" id="total"></div>
+              </div>
+    
+              <div class="section">
+                <div class="label">实时人数</div>
+                <div class="digits" id="current"></div>
+              </div>
+    
+              <div class="section">
+                <div class="label">可承载人数</div>
+                <div class="digits" id="capacity"></div>
+              </div>
+            </div>
+    
+          </div>
+        </div>
+    
+    
+        <div class="card">
+          <div class="title">
+            <h3>入驻商家</h3>
+            <p>Settled merchants</p>
+          </div>
+          <div class="content">
+            <div class="merchants-table">
+              <!-- th -->
+              <div class="table-head">楼层</div>
+              <div class="table-head">商铺号</div>
+              <div class="table-head">公司名称</div>
+              <div class="table-head">负责人</div>
+              <div class="table-head">联系电话</div>
+              <div class="divide"></div>
+    
+              <div style="grid-row-start: 3; grid-row-end: 7;" class="floor">
+                B1F
+              </div>
+              <div class="editable">1001</div>
+              <div class="editable">xxxxx有限公司</div>
+              <div class="editable">张三</div>
+              <div class="editable">13888888888</div>
+    
+              <div class="editable">1002</div>
+              <div class="editable">xxxxx有限公司</div>
+              <div class="editable">张三</div>
+              <div class="editable">13888888888</div>
+    
+              <div class="editable">1003</div>
+              <div class="editable">xxxxx有限公司</div>
+              <div class="editable">张三</div>
+              <div class="editable">13888888888</div>
+    
+              <div class="editable">1004</div>
+              <div class="editable">xxxxx有限公司</div>
+              <div class="editable">张三</div>
+              <div class="editable">13888888888</div>
+    
+              <div class="divide"></div>
+    
+              <div style="grid-row-start: 8; grid-row-end: 12;" class="floor">
+                1F
+              </div>
+              <div class="editable">1101</div>
+              <div class="editable">xxxxx有限公司</div>
+              <div class="editable">张三</div>
+              <div class="editable">13888888888</div>
+    
+              <div class="editable">1102</div>
+              <div class="editable">xxxxx有限公司</div>
+              <div class="editable">张三</div>
+              <div class="editable">13888888888</div>
+    
+              <div class="editable">1103</div>
+              <div class="editable">xxxxx有限公司</div>
+              <div class="editable">张三</div>
+              <div class="editable">13888888888</div>
+    
+              <div class="divide"></div>
+    
+              <div style="grid-row-start: 13; grid-row-end: 16;" class="floor">
+                2F
+              </div>
+              <div class="editable">1201</div>
+              <div class="editable">xxxxx有限公司</div>
+              <div class="editable">张三</div>
+              <div class="editable">13888888888</div>
+    
+              <div class="editable">1202</div>
+              <div class="editable">xxxxx有限公司</div>
+              <div class="editable">张三</div>
+              <div class="editable">13888888888</div>
+    
+              <div class="editable">1203</div>
+              <div class="editable">xxxxx有限公司</div>
+              <div class="editable">张三</div>
+              <div class="editable">13888888888</div>
+    
+              <div class="divide"></div>
+    
+              <div style="grid-row-start: 17; grid-row-end: 18;" class="floor">
+                3F
+              </div>
+              <div class="editable">1301</div>
+              <div class="editable">xxxxx有限公司</div>
+              <div class="editable">张三</div>
+              <div class="editable">13888888888</div>
+    
+              <div class="divide"></div>
+    
+              <div style="grid-row-start: 19; grid-row-end: 20;" class="floor">
+                4F
+              </div>
+              <div class="editable">1401</div>
+              <div class="editable">xxxxx有限公司</div>
+              <div class="editable">张三</div>
+              <div class="editable">13888888888</div>
+    
+    
+              <div class="divide"></div>
+    
+              <div style="grid-row-start: 21; grid-row-end: 22;" class="floor">
+                5F
+              </div>
+              <div class="editable">1501</div>
+              <div class="editable">xxxxx有限公司</div>
+              <div class="editable">张三</div>
+              <div class="editable">13888888888</div>
+    
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <div class="ui-triangle">
+        <div class="shadow"></div>
+        <svg height="100%" width="100%" viewBox="0 0 50 100">
+          <polygon points="0,0 50,50 0,100" style="fill:rgb(255, 255, 255)" />
+        </svg>
+      </div>
+      <div class="ui-triangle right">
+        <div class="shadow"></div>
+        <svg height="100%" width="100%" viewBox="0 0 50 100">
+          <polygon points="0,0 50,50 0,100" style="fill:rgb(255, 255, 255)" />
+        </svg>
+      </div>
+    </div>
+
+    <div class="ui-line-container">
+      <!-- 竖向ui线条左 -->
+      <div class="ui-line-left">
+        <svg width="2" height="100%" mlns="http://www.w3.org/2000/svg" version="1" preserveAspectRatio="none">
+          <defs>
+            <!-- 渐变 -->
+            <linearGradient id="gradient1" x1="0" y1="0" x2="0" y2="100%" gradientUnits="userSpaceOnUse">
+              <stop stop-color="transparent" offset="0" />
+              <stop stop-color="white" offset="0.2" />
+              <stop stop-color="steelblue" offset="0.5" />
+              <stop stop-color="white" offset="0.8" />
+              <stop stop-color="transparent" offset="1" />
+            </linearGradient>
+          </defs>
+          <line x1="0" y1="0" x2="0" y2="100%" stroke="url(#gradient1)" stroke-width="5" />
+        </svg>
+      </div>
+
+      <!-- 竖向ui线条右 -->
+      <div class="ui-line-right">
+        <svg width="2" height="100%" xmlns="http://www.w3.org/2000/svg" version="1" preserveAspectRatio="none">
+          <line x1="0" y1="0" x2="0" y2="100%" stroke="url(#gradient1)" stroke-width="5" />
+        </svg>
+      </div>
+
+      <!-- ui线条上 -->
+      <div class="ui-topline-container">
+        <svg class="ui-line-top" viewBox="0 0 1000 50" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <!-- 渐变 -->
+            <linearGradient id="gradient2" x1="0" y1="0" x2="100%" y2="0" gradientUnits="userSpaceOnUse">
+              <stop stop-color="transparent" offset="0" />
+              <stop stop-color="white" offset="0.2" />
+              <stop stop-color="steelblue" offset="0.4" />
+              <stop stop-color="white" offset="0.5" />
+              <stop stop-color="steelblue" offset="0.6" />
+              <stop stop-color="white" offset="0.8" />
+              <stop stop-color="transparent" offset="1" />
+            </linearGradient>
+          </defs>
+          <polyline points="50,5 340,15 350,5 650,5 660,15 950,5" fill="none" stroke="url(#gradient2)"
+            stroke-width="1" />
+        </svg>
+        <svg class="ui-line-top-bottom" viewBox="0 0 1000 50" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <!-- 渐变 -->
+            <linearGradient id="gradient3" x1="0" y1="0" x2="100%" y2="0" gradientUnits="userSpaceOnUse">
+              <stop stop-color="transparent" offset="0" />
+              <stop stop-color="white" offset="0.5" />
+              <stop stop-color="transparent" offset="1" />
+            </linearGradient>
+          </defs>
+          <polyline points="300,14 330,30 500,45 670,30 700,14" fill="none" stroke="url(#gradient3)" stroke-width="2" />
+        </svg>
+        <svg class="ui-line-top-decorate" viewBox="0 0 2000 25" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <!-- 渐变 -->
+            <linearGradient id="gradient4" x1="0" y1="0" x2="100%" y2="0" gradientUnits="userSpaceOnUse">
+              <stop stop-color="transparent" offset="0" />
+              <stop stop-color="white" offset="0.4" />
+              <stop stop-color="white" offset="0.6" />
+              <stop stop-color="transparent" offset="1" />
+            </linearGradient>
+          </defs>
+          <polyline points="100,2 675,24 697,2 1303,2 1325,24 1900,2" fill="none" stroke="url(#gradient4)"
+            stroke-width="1" />
+        </svg>
+
+        <svg class="ui-top-bg" viewBox="0 0 1000 50" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <filter id="inner-glow" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur in="SourceAlpha" stdDeviation="5" result="blur"></feGaussianBlur>
+              <feOffset dy="5" dx="3"></feOffset>
+              <feComposite in2="SourceAlpha" operator="arithmetic" k2="-1" k3="1" result="shadowDiff"></feComposite>
+
+              <feFlood flood-color="white" flood-opacity="1"></feFlood>
+              <feComposite in2="shadowDiff" operator="in"></feComposite>
+              <feComposite in2="SourceGraphic" operator="over" result="firstfilter"></feComposite>
+
+              <feGaussianBlur in="firstfilter" stdDeviation="5" result="blur2"></feGaussianBlur>
+              <feOffset dy="2" dx="-3"></feOffset>
+              <feComposite in2="firstfilter" operator="arithmetic" k2="-1" k3="1" result="shadowDiff"></feComposite>
+
+              <feFlood flood-color="white" flood-opacity="0.5"></feFlood>
+              <feComposite in2="shadowDiff" operator="in"></feComposite>
+              <feComposite in2="firstfilter" operator="over"></feComposite>
+            </filter>
+          </defs>
+          <polygon points="300,14 330,30 500,45 670,30 700,14 660,15 650,5 350,5 340,15" fill="rgba(60, 90, 150,0.8)"
+            stroke-width="1" filter="url(#inner-glow)" />
+        </svg>
+      </div>
+
+      <!-- ui线条上 -->
+
+      <!-- ui线条下 -->
+      <div class="ui-topline-container ui-mirror">
+        <svg class="ui-line-top" viewBox="0 0 1000 50" xmlns="http://www.w3.org/2000/svg">
+          <polyline points="50,5 340,15 350,5 650,5 660,15 950,5" fill="none" stroke="url(#gradient2)"
+            stroke-width="1" />
+        </svg>
+        <svg class="ui-line-top-decorate" viewBox="0 0 2000 25" xmlns="http://www.w3.org/2000/svg">
+          <polyline points="100,2 675,24 697,2 1303,2 1325,24 1900,2" fill="none" stroke="url(#gradient4)"
+            stroke-width="1" />
+        </svg>
+      </div>
+      <!-- ui线条下 -->
+
+      <!-- ui线条四个角 -->
+      <div class="ui-topline-container">
+        <div class="ui-line-corner">
+          <svg viewBox="0 0 50 50" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <!-- 渐变 -->
+              <linearGradient id="gradient5" x1="0" y1="0" x2="100%" y2="0" gradientUnits="userSpaceOnUse">
+                <stop stop-color="rgba(255,255,255,0.1)" offset="0" />
+                <stop stop-color="rgba(255,255,255,0.6)" offset="0.4" />
+                <stop stop-color="rgba(255,255,255,0.6)" offset="0.6" />
+                <stop stop-color="rgba(255,255,255,0.1)" offset="1" />
+              </linearGradient>
+            </defs>
+            <polyline points="0,20 15,5 50,0" fill="none" stroke="url(#gradient5)" stroke-width="1.5" />
+          </svg>
+        </div>
+        <div class="ui-corner-triangle">
+          <svg viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+            <polyline points="0,30 0,63 40,22" fill="white" stroke="none" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="ui-topline-container" style="transform: scaleX(-1);">
+        <div class="ui-line-corner">
+          <svg viewBox="0 0 50 50" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <!-- 渐变 -->
+              <linearGradient id="gradient5" x1="0" y1="0" x2="100%" y2="0" gradientUnits="userSpaceOnUse">
+                <stop stop-color="rgba(255,255,255,0.1)" offset="0" />
+                <stop stop-color="rgba(255,255,255,0.6)" offset="0.4" />
+                <stop stop-color="rgba(255,255,255,0.6)" offset="0.6" />
+                <stop stop-color="rgba(255,255,255,0.1)" offset="1" />
+              </linearGradient>
+            </defs>
+            <polyline points="0,20 15,5 50,0" fill="none" stroke="url(#gradient5)" stroke-width="1.5" />
+          </svg>
+
+        </div>
+        <div class="ui-corner-triangle">
+          <svg viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+            <polyline points="0,30 0,63 40,22" fill="white" stroke="none" />
+          </svg>
+        </div>
+
+
+      </div>
+
+      <div class="ui-topline-container" style="transform: scaleY(-1);">
+        <div class="ui-line-corner">
+          <svg viewBox="0 0 50 50" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <!-- 渐变 -->
+              <linearGradient id="gradient5" x1="0" y1="0" x2="100%" y2="0" gradientUnits="userSpaceOnUse">
+                <stop stop-color="rgba(255,255,255,0.1)" offset="0" />
+                <stop stop-color="rgba(255,255,255,0.6)" offset="0.4" />
+                <stop stop-color="rgba(255,255,255,0.6)" offset="0.6" />
+                <stop stop-color="rgba(255,255,255,0.1)" offset="1" />
+              </linearGradient>
+            </defs>
+            <polyline points="0,20 15,5 50,0" fill="none" stroke="url(#gradient5)" stroke-width="1.5" />
+          </svg>
+
+        </div>
+        <div class="ui-corner-triangle">
+          <svg viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+            <polyline points="0,30 0,63 40,22" fill="white" stroke="none" />
+          </svg>
+        </div>
+      </div>
+      <div class="ui-topline-container ui-mirror">
+        <div class="ui-line-corner">
+          <svg viewBox="0 0 50 50" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <!-- 渐变 -->
+              <linearGradient id="gradient5" x1="0" y1="0" x2="100%" y2="0" gradientUnits="userSpaceOnUse">
+                <stop stop-color="rgba(255,255,255,0.1)" offset="0" />
+                <stop stop-color="rgba(255,255,255,0.6)" offset="0.4" />
+                <stop stop-color="rgba(255,255,255,0.6)" offset="0.6" />
+                <stop stop-color="rgba(255,255,255,0.1)" offset="1" />
+              </linearGradient>
+            </defs>
+            <polyline points="0,20 15,5 50,0" fill="none" stroke="url(#gradient5)" stroke-width="1.5" />
+          </svg>
+
+        </div>
+        <div class="ui-corner-triangle">
+          <svg viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+            <polyline points="0,30 0,63 40,22" fill="white" stroke="none" />
+          </svg>
+        </div>
+      </div>
+      <!-- ui线条四个角 -->
+
+    </div>
+
+    <div id="ui-dotted-frame"></div>
+
+    <h1 id="ui-title">四川名人馆数字孪生</h1>
+  </div>
+
+
+
+
+
+  <canvas id="canvas" style="opacity:0;"></canvas>
+  <canvas id="gallery-canvas" style="display: none;"></canvas>
+  <div id="css2d-canvas"></div>
+
+  <div id="progress"></div>
+
+  <div id="app"></div>
+  <script type="module" src="/src/main.js"></script>
+  <script type="module" src="/src/components/ManageData.js"></script>
+</body>
+
+</html>
